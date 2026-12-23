@@ -1,0 +1,25 @@
+{
+  "modelos": [
+    {
+      "pasta": "doceria",
+      "nome": "Doceria Modelo",
+      "ramo": "Doceria"
+    },
+    {
+      "pasta": "pet-shop",
+      "nome": "Pet Shop Modelo",
+      "ramo": "Pet shop"
+    },
+    {
+      "pasta": "oficina",
+      "nome": "Oficina Modelo",
+      "ramo": "Oficina mecânica"
+    },
+    {
+      "pasta": "salao",
+      "nome": "Salão Modelo",
+      "ramo": "Salão de beleza"
+    }
+  ],
+  "demos": []
+}

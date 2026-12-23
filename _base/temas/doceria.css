@@ -1,0 +1,17 @@
+/* Doceria: vitrine de bairro em tons de framboesa e pistache; o cardápio é lido como quadro de preços com pontilhado */
+@import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=Karla:wght@400;600;700&display=swap');
+:root[data-tema="doceria"] {
+  --fundo: #fff6f8; --superficie: #ffffff; --tinta: #3b1f2b; --tinta-suave: #6f5662; --linha: #f0d7df;
+  --destaque: #d6336c; --destaque-tinta: #ffffff; --destaque-2: #9cc9a7; --apoio: #fde3ea;
+  --fonte-titulo: 'Yeseva One', Georgia, serif; --fonte-texto: 'Karla', system-ui, sans-serif; --raio: 999px;
+}
+[data-tema="doceria"] h1 { letter-spacing: -.01em; }
+[data-tema="doceria"] .botao-secundario { border-color: var(--destaque); color: var(--destaque); }
+[data-tema="doceria"] .lista { background: var(--superficie); border-block: 2px dashed var(--linha); }
+[data-tema="doceria"] .item-guia { border-bottom: 2px dotted var(--tinta-suave); opacity: .45; transform: translateY(-5px); }
+[data-tema="doceria"] .item { border-bottom: 0; }
+[data-tema="doceria"] .item-preco { color: var(--destaque); }
+[data-tema="doceria"] .grupo h3 { font-size: 1.6rem; color: var(--destaque); }
+[data-tema="doceria"] .horarios, [data-tema="doceria"] .depoimentos-grade blockquote { border-radius: 24px; }
+[data-tema="doceria"] .galeria-grade img { border-radius: 24px; }
+[data-tema="doceria"] .abertura-foto { border-radius: 32px; }

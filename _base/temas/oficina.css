@@ -1,0 +1,17 @@
+/* Oficina: concreto claro, grafite e amarelo de sinalização; serviços como uma ordem de serviço com caixas de marcar */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600;700&display=swap');
+:root[data-tema="oficina"] {
+  --fundo: #e7e5e0; --superficie: #f6f5f2; --tinta: #1f2328; --tinta-suave: #50565e; --linha: #c4c1ba;
+  --destaque: #f2c200; --destaque-tinta: #1f2328; --apoio: #d6d3cc;
+  --fonte-titulo: 'Big Shoulders Display', 'Arial Narrow', sans-serif; --fonte-texto: 'Barlow', system-ui, sans-serif; --raio: 2px;
+}
+[data-tema="oficina"] h1 { font-weight: 900; font-size: clamp(3rem, 9vw, 5.6rem); text-transform: uppercase; line-height: .95; }
+[data-tema="oficina"] h2 { font-weight: 900; text-transform: uppercase; }
+[data-tema="oficina"] .botao-secundario { border-color: var(--tinta); }
+[data-tema="oficina"] .lista { background: var(--superficie); border-top: 14px solid; border-image: repeating-linear-gradient(45deg, var(--destaque) 0 16px, var(--tinta) 16px 32px) 14; }
+[data-tema="oficina"] .item { grid-template-columns: 26px 1fr; column-gap: 12px; }
+[data-tema="oficina"] .item::before { content: ""; width: 20px; height: 20px; border: 3px solid var(--tinta); margin-top: 4px; grid-row: span 2; }
+[data-tema="oficina"] .grupo h3 { font-family: var(--fonte-texto); font-weight: 700; font-size: 1.05rem; text-transform: none; background: var(--tinta); color: var(--fundo); display: inline-block; padding: 4px 10px; }
+[data-tema="oficina"] .item-preco { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.25rem; }
+[data-tema="oficina"] .passos-lista li::before { color: var(--tinta); -webkit-text-stroke: 0; background: var(--destaque); width: 48px; padding: 6px 0; text-align: center; }
+[data-tema="oficina"] .horarios { border: 3px solid var(--tinta); }

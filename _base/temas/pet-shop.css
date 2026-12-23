@@ -1,0 +1,17 @@
+/* Pet shop: teal profundo e amarelo-sol, letras redondas; a tabela de banho e tosa por porte é a peça central */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap');
+:root[data-tema="pet-shop"] {
+  --fundo: #f2f8f7; --superficie: #ffffff; --tinta: #0e3f4a; --tinta-suave: #4a6a71; --linha: #cfe3e0;
+  --destaque: #ffbf3c; --destaque-tinta: #0e3f4a; --apoio: #d4ece8;
+  --fonte-titulo: 'Baloo 2', system-ui, sans-serif; --fonte-texto: 'Figtree', system-ui, sans-serif; --raio: 16px;
+}
+[data-tema="pet-shop"] h1, [data-tema="pet-shop"] h2 { font-weight: 800; letter-spacing: -.01em; }
+[data-tema="pet-shop"] .lista { background: var(--tinta); color: #eaf5f3; }
+[data-tema="pet-shop"] .lista .secao-intro, [data-tema="pet-shop"] .lista .grupo-nota, [data-tema="pet-shop"] .lista .item-desc, [data-tema="pet-shop"] .lista .lista-rodape { color: #b5d3cf; }
+[data-tema="pet-shop"] .lista .tabela { background: #134b57; border-radius: var(--raio); overflow: hidden; }
+[data-tema="pet-shop"] .lista .tabela th, [data-tema="pet-shop"] .lista .tabela td { border-color: #2a6672; }
+[data-tema="pet-shop"] .lista .tabela thead th { background: var(--destaque); color: var(--tinta); font-size: 1rem; }
+[data-tema="pet-shop"] .lista .tabela td { color: #ffffff; }
+[data-tema="pet-shop"] .lista .item { border-color: #2a6672; }
+[data-tema="pet-shop"] .passos-lista li { background: var(--superficie); border-radius: var(--raio); padding: 22px; }
+[data-tema="pet-shop"] .passos-lista li::before { color: var(--tinta); background: var(--destaque); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; }
