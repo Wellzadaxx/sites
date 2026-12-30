@@ -4,6 +4,8 @@ Site institucional de demonstração para uma clínica de fisioterapia. A clíni
 
 O objetivo do site é um só: fazer o visitante marcar uma avaliação pelo WhatsApp. Cada tratamento abre a conversa com a mensagem certa já escrita.
 
+No ar em https://wellzadaxx.github.io/sites/clinica-fisioterapia/
+
 ## O que tem aqui
 
 - 7 páginas em HTML, CSS e JavaScript puros, sem dependências.
