@@ -8,6 +8,14 @@ Modelos de site por ramo e as demonstrações feitas para cada empresa abordada.
 
 As páginas pedem para não aparecer no Google (`noindex` e `robots.txt`), porque as demos usam a marca de empresas que ainda não são clientes.
 
+## Projetos do portfólio
+
+Sites e sistemas completos, cada um em sua pasta e com README próprio. Não usam a pasta `_base` nem entram no `catalogo.json`.
+
+| Pasta | Projeto |
+| --- | --- |
+| `clinica-fisioterapia` | Site institucional de uma clínica fictícia |
+
 ## Modelos
 
 | Pasta | Ramo | A cara do modelo |
