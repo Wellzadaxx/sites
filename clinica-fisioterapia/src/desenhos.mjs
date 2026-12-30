@@ -85,3 +85,51 @@ export function sala() {
   <rect x="540" y="452" width="270" height="20" rx="10" fill="#2b50e0"/><circle cx="540" cy="444" r="24" fill="#1b3ab0"/><circle cx="540" cy="444" r="11" fill="#7f9cf5"/>
   <path d="M1010 60V120" stroke="#14205c" stroke-width="5"/><path d="M960 168a50 50 0 0 1 100 0Z" fill="#14205c"/></svg>`
 }
+
+// Cenas do caminho até a primeira consulta. Cada figura cabe em 300 x 300.
+const TONS = { helena: ['#8a4b32', '#74402b', '#1b1330'], caio: ['#e0a583', '#c98a68', '#5b2f17'], marta: ['#6d3d29', '#5a3222', '#b9b4c6'] }
+const rosto = (x, y, quem, vira = 1) => {
+  const [pele, sombra, cabelo] = TONS[quem]
+  const penteado = {
+    helena: `<circle cx="-15" cy="-12" r="9" fill="${cabelo}"/><path d="M-18-2C-21-17-8-24 4-22C14-21 18-13 17-7C8-7-2-10-4-10C-5-2-9 3-13 3Z" fill="${cabelo}"/>`,
+    caio: `<path d="M-18 0C-22-20-6-25 5-22C15-20 18-12 16-7C6-6-2-9-7-9C-8-3-11 1-14 2Z" fill="${cabelo}"/><path d="M-8 10C-4 21 12 21 16 8C10 11 0 11-8 10Z" fill="${cabelo}"/>`,
+    marta: `<path d="M-14 24C-24 8-22-23 3-23C15-22 18-13 16-8C6-7-1-9-6-9C-5 4-4 16-3 24Z" fill="${cabelo}"/>`
+  }[quem]
+  return `<g transform="translate(${x} ${y}) scale(${vira} 1)"><ellipse rx="17" ry="20" fill="${pele}"/>${penteado}<circle cx="-7" cy="3" r="3.4" fill="${sombra}"/></g>`
+}
+const corpo = (ombro, quadril, cor) => linha([ombro, quadril], cor, 42)
+const sapato = (x, y, vira = 1) => `<path transform="translate(${x} ${y}) scale(${vira} 1)" d="M-10 6V-5C-9-9-2-9 1-7L17 0C22 2 22 6 20 6Z" fill="#fff"/>`
+const piso = '<ellipse cx="150" cy="284" rx="130" ry="9" fill="#14205c" opacity=".13"/>'
+const cena = (alt, dentro) => `<svg viewBox="0 0 300 300" role="img" aria-label="${alt}">${piso}${dentro}</svg>`
+const pele = q => TONS[q][0]
+
+export const cenas = [
+  cena('Mulher sentada escrevendo uma mensagem no celular', `
+    <path d="M58 216H150V196Q150 184 138 184H70Q58 184 58 196Z" fill="#2b50e0"/><path d="M66 130Q66 112 84 112H92V216H66Z" fill="#1b3ab0"/><path d="M72 216V280M140 216V280" stroke="#14205c" stroke-width="9" stroke-linecap="round"/>
+    ${linha([[112, 186], [172, 188], [172, 266]], '#14205c', 24)}${sapato(172, 276)}
+    ${corpo([112, 116], [112, 176], '#fff')}${rosto(120, 68, 'marta')}
+    ${linha([[114, 118], [134, 156], [168, 136]], pele('marta'), 14)}<rect x="164" y="112" width="16" height="30" rx="4" fill="#14205c" transform="rotate(14 172 127)"/>
+    <path d="M190 34H268Q280 34 280 46V82Q280 94 268 94H214L196 110V94H190Q178 94 178 82V46Q178 34 190 34Z" fill="#fff"/><path d="M194 56H262M194 73H240" stroke="#ff6a3d" stroke-width="7" stroke-linecap="round"/>`),
+  cena('Homem marcando um dia em um calendário grande', `
+    <rect x="118" y="44" width="160" height="150" rx="14" fill="#fff"/><path d="M118 82V58Q118 44 132 44H264Q278 44 278 58V82Z" fill="#ff6a3d"/><path d="M150 34V56M246 34V56" stroke="#14205c" stroke-width="8" stroke-linecap="round"/>
+    ${Array.from({ length: 12 }, (_, i) => `<rect x="${134 + (i % 4) * 34}" y="${96 + (i >> 2) * 31}" width="25" height="22" rx="6" fill="${i === 5 ? '#2b50e0' : '#ffe3d6'}"/>`).join('')}
+    <path d="M174 138l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${linha([[74, 196], [66, 266]], '#0d1642', 24)}${linha([[86, 196], [96, 266]], '#14205c', 24)}${sapato(66, 276)}${sapato(97, 276)}
+    ${corpo([80, 124], [80, 190], '#7f9cf5')}${rosto(86, 76, 'caio')}${linha([[84, 126], [124, 150], [158, 140]], pele('caio'), 14)}`),
+  cena('Fisioterapeuta e paciente sentadas conversando frente a frente', `
+    <rect x="30" y="198" width="76" height="16" rx="8" fill="#14205c"/><path d="M42 212V280M94 212V280" stroke="#14205c" stroke-width="8" stroke-linecap="round"/>
+    <rect x="194" y="198" width="76" height="16" rx="8" fill="#14205c"/><path d="M206 212V280M258 212V280" stroke="#14205c" stroke-width="8" stroke-linecap="round"/>
+    ${linha([[70, 188], [122, 190], [122, 266]], '#2b50e0', 24)}${sapato(122, 276)}${corpo([68, 120], [70, 180], '#fff')}${rosto(76, 72, 'marta')}${linha([[70, 122], [84, 164], [118, 174]], pele('marta'), 14)}
+    ${linha([[230, 188], [180, 190], [180, 266]], '#14205c', 24)}${sapato(180, 276, -1)}${corpo([232, 120], [230, 180], '#ff6a3d')}${rosto(224, 72, 'helena', -1)}${linha([[230, 122], [206, 152], [176, 128]], pele('helena'), 14)}
+    <path d="M122 40H166Q176 40 176 50V68Q176 78 166 78H140L126 90V78H122Q112 78 112 68V50Q112 40 122 40Z" fill="#fff"/><path d="M127 59h.1M144 59h.1M161 59h.1" stroke="#ff6a3d" stroke-width="9" stroke-linecap="round"/>`),
+  cena('Fisioterapeuta apoiando o braço levantado de uma paciente', `
+    ${regua(112, 126, 104, 30, 150, '#14205c', false)}
+    ${linha([[104, 196], [94, 266]], '#0d1642', 24)}${linha([[116, 196], [122, 266]], '#2b50e0', 24)}${sapato(94, 276)}${sapato(122, 276)}${corpo([110, 124], [110, 190], '#fff')}${rosto(116, 74, 'marta')}
+    ${linha([[232, 198], [240, 266]], '#0d1642', 24)}${linha([[222, 198], [214, 266]], '#14205c', 24)}${sapato(240, 276, -1)}${sapato(214, 276, -1)}${corpo([230, 118], [228, 190], '#ff6a3d')}${rosto(222, 68, 'helena', -1)}
+    ${linha([[112, 126], [186, 96]], pele('marta'), 15)}${linha([[228, 120], [204, 146], [168, 112]], pele('helena'), 14)}`),
+  cena('Paciente saindo a passos largos com o plano na mão, acenando', `
+    ${linha([[146, 194], [112, 226], [84, 264]], '#0d1642', 25)}${linha([[156, 194], [186, 228], [194, 266]], '#2b50e0', 25)}${sapato(84, 274)}${sapato(196, 276)}
+    ${linha([[148, 122], [116, 152], [96, 134]], '#5a3222', 14)}<rect x="66" y="102" width="38" height="48" rx="5" fill="#fff" transform="rotate(-10 85 126)"/><path d="M75 118l20-3M77 129l20-3M79 140l12-2" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/>
+    ${corpo([152, 122], [150, 188], '#ff6a3d')}${rosto(160, 72, 'marta')}${linha([[156, 122], [196, 108], [214, 62]], pele('marta'), 14)}<circle cx="216" cy="56" r="10" fill="${pele('marta')}"/>
+    <path d="M236 40q8 10 4 24M250 30q13 18 6 42" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linecap="round"/>`)
+]

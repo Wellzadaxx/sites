@@ -33,6 +33,23 @@
     mover()
   }
 
+  // Carrossel: rola com o dedo, com as setas do teclado ou com os botões
+  document.querySelectorAll('[data-carrossel]').forEach(c => {
+    const lista = c.querySelector('ul'), [antes, depois] = c.querySelectorAll('button')
+    const andar = s => lista.scrollBy({ left: s * (lista.firstElementChild.offsetWidth + 20), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const ver = () => { antes.disabled = lista.scrollLeft < 8; depois.disabled = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 8 }
+    c.querySelector('.setas').hidden = false
+    antes.onclick = () => andar(-1); depois.onclick = () => andar(1)
+    lista.addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver()
+  })
+
+  // O botão flutuante some quando já existe outro botão de agendar na tela
+  const flutua = document.querySelector('.flutua')
+  if (flutua) {
+    const vistos = new Set(), olho = new IntersectionObserver(l => { l.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target)); flutua.classList.toggle('fora', vistos.size > 0) })
+    document.querySelectorAll('main .botao, .rodape').forEach(b => olho.observe(b))
+  }
+
   // Formulário: monta a mensagem e abre o WhatsApp
   const f = document.getElementById('pedido')
   if (f) {

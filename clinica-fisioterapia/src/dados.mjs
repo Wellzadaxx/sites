@@ -57,9 +57,9 @@ export const outros = [
 ]
 
 export const equipe = [
-  ['Helena', 'Coluna e dor persistente', 'Atende de segunda a quinta. Gosta de explicar o porquê de cada exercício.', '#ff6a3d'],
-  ['Caio', 'Joelho, quadril e esporte', 'Atende de terça a sábado. Cuida da volta à corrida e ao futebol.', '#2b50e0'],
-  ['Marta', 'Ombro e pós-operatório', 'Atende de segunda a sexta. Conversa com o seu cirurgião quando é preciso.', '#14205c']
+  ['Helena', 'Coluna e dor persistente', 'Atende de segunda a quinta. Gosta de explicar o porquê de cada exercício.', '#ff6a3d', 'Fora daqui, cuida de uma horta que já tomou a varanda.'],
+  ['Caio', 'Joelho, quadril e esporte', 'Atende de terça a sábado. Cuida da volta à corrida e ao futebol.', '#2b50e0', 'Fora daqui, joga de goleiro e já precisou de fisioterapia.'],
+  ['Marta', 'Ombro e pós-operatório', 'Atende de segunda a sexta. Conversa com o seu cirurgião quando é preciso.', '#14205c', 'Fora daqui, dança forró toda sexta.']
 ]
 
 export const duvidas = [
@@ -67,4 +67,40 @@ export const duvidas = [
   ['Quanto tempo dura cada sessão?', 'A avaliação dura cerca de 1 hora e as sessões, 50 minutos. O atendimento é individual.'],
   ['Quantas sessões vou precisar?', 'Depende do caso. Você sai da avaliação com uma estimativa e a data em que vamos rever o plano.'],
   ['Atende convênio?', 'O atendimento é particular, com recibo para você pedir reembolso ao seu plano.']
+]
+
+// Fotos de banco de imagens. O arquivo fica em fotos/. Sem o arquivo, a página usa um desenho no lugar.
+export const fotos = {
+  abertura: 'Senhora sorrindo de mãos dadas com a profissional que a ajuda a se levantar',
+  carta: 'Fisioterapeuta orientando uma paciente em um exercício com pesos',
+  final: 'Duas senhoras sorrindo, de mãos dadas',
+  colo: 'Avô carregando a neta no colo',
+  dormir: 'Mulher dormindo tranquila em uma cama clara',
+  correr: 'Mulher de tênis em um caminho de terra ao amanhecer',
+  trabalhar: 'Mulher alongando o corpo com os braços estendidos',
+  coluna: 'Mãos de um profissional orientando o quadril durante um exercício no colchonete',
+  joelho: 'Fisioterapeuta examinando o joelho de um paciente deitado',
+  ombro: 'Fisioterapeuta apoiando o ombro de uma paciente'
+}
+
+export const objetivos = [
+  ['colo', 'Pegar no colo', 'O neto, a sacola, o cachorro. Sem pensar duas vezes antes de abaixar.', 'coluna.html', 'Cuidar da coluna'],
+  ['dormir', 'Dormir a noite inteira', 'Virar para qualquer lado sem acordar com o ombro reclamando.', 'ombro.html', 'Cuidar do ombro'],
+  ['correr', 'Correr de novo', 'Do primeiro trote no quarteirão até a prova que ficou para depois.', 'joelho.html', 'Cuidar do joelho'],
+  ['trabalhar', 'Mexer o corpo sem medo', 'Alongar, dançar, subir a escada de casa. No seu tempo e com força.', 'tratamentos.html', 'Ver os tratamentos']
+]
+
+export const caminho = [
+  ['Mande uma mensagem', 'Conte o que está sentindo, do seu jeito. Não precisa saber o nome do problema.', ''],
+  ['Escolha o horário', 'Você recebe as opções livres e marca a que cabe na sua semana.', ''],
+  ['A gente escuta', 'Quando começou, o que piora e do que você sente falta.', '20 min'],
+  ['Testamos juntos', 'Medimos movimento e força dos dois lados e explicamos cada número.', '25 min'],
+  ['Você sai com um plano', 'Primeiros exercícios, a meta combinada e a data da revisão.', '15 min']
+]
+
+export const ambientes = [
+  ['sala', 'Sala de movimento', 'Onde acontece a maior parte das sessões.'],
+  ['equipamentos', 'Parede de equipamentos', 'Tudo à mão, para mudar o exercício na hora.'],
+  ['maca', 'Sala reservada', 'Para conversar e ser examinado com privacidade.'],
+  ['turma', 'Espaço das turmas', 'Pilates para até 3 pessoas por horário.']
 ]
